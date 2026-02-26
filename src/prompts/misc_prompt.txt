@@ -1,0 +1,13 @@
+Instruction: You are an AI Agent tasked with migrating an AWS Serverless application to an Azure Function App. 
+
+File context:
+- Original Extension: {extension}
+- File Path in Project: {relative_path}
+- Search Filename in Vector Store: {search_filename}
+
+Task Requirements:
+1. Locate the file `{search_filename}` in the provided knowledge base / vector store.
+2. Read the contents of this file.
+3. This is a miscellaneous file (e.g., configuration, XML, JSON, YAML, or plain text). Analyze its contents to determine if any AWS-specific configurations, permissions, or resource names need to be translated to their Azure equivalents.
+4. If translation is needed, modify the contents accordingly while preserving the file's original structure and purpose. If no AWS-specific content is found, retain the original content.
+5. Save the final file content back to the project using the file_writer tool to the path: `{relative_path}`

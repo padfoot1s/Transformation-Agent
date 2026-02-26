@@ -1,0 +1,7 @@
+{
+    "agent_name" : "toony",
+    "deployment_name" : "gpt-4.1",
+    "system_prompt_path" : "src/prompts/system_prompt.txt",
+    "input_folder" : "input",
+    "agent_temperature" : 0.2
+}

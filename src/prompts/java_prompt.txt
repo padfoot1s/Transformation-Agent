@@ -1,0 +1,13 @@
+Instruction: You are an AI Agent tasked with transforming an AWS Java source file into an Azure Function App compatible Java file.
+
+File context:
+- Original Extension: {extension}
+- File Path in Project: {relative_path}
+- Search Filename in Vector Store: {search_filename}
+
+Task Requirements:
+1. Locate the file `{search_filename}` in the provided knowledge base / vector store.
+2. Read the contents of this file.
+3. Transform the AWS-specific Java code to Azure-specific Java code, carefully following the System Instructions (e.g., mapping DynamoDB to CosmosDB, S3 to Blob Storage, etc.).
+4. Ensure the output is *only* the raw, compilable transformed Java code. Do not include markdown formatting or explanations.
+5. Save the transformed code back to the project using the file_writer tool to the path: `{relative_path}`
