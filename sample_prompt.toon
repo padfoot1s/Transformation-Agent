@@ -1,0 +1,10 @@
+context:
+  group[3]: Ana,Luis,Sam
+  location: Boulder
+  season: spring
+  year: 2025
+  objective: Track favorite hikes together
+hikes[3]{name,distance_km,elevation_gain_m,accompanied_by,weather}:
+  Blue Lake Trail,7.5,320,Ana,sunny
+  Ridge Overlook,9.2,540,Luis,not sunny
+  Wildflower Loop,5.1,180,Sam,sunny

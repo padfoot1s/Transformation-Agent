@@ -1,0 +1,7 @@
+Three friends, Ana, Luis, and Sam, went on hikes in Boulder during spring 2025.
+The task is to track our favorite hikes together.
+
+We have 3 hikes:
+1. Blue Lake Trail, 7.5 km, 320m elevation gain, accompanied by Ana, and it was sunny.
+2. Ridge Overlook, 9.2 km, 540m elevation gain, accompanied by Luis, and it was not sunny.
+3. Wildflower Loop, 5.1 km, 180m elevation gain, accompanied by Sam, and it was sunny.

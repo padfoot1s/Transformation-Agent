@@ -20,28 +20,32 @@ class AzureAIAgentWrapper():
         self.kernel.add_plugin(FileWriter())
     
 
-    async def create_agent(self) -> AzureAIAgent :
-        await self.upload_files()
-        await self.create_file_search_tool()
+    async def create_agent(self) -> AzureAIAgent:
+        if self.config.get('upload_file_paths'):
+            await self.upload_files()
+            await self.create_file_search_tool()
+        
         await self.create_kernet()
 
-        if not self.file_search_tool:
-            raise RuntimeError("FileSearchTool not initialized!")
-        agent_definition = await self.client.agents.create_agent(
-            model=self.config['deployment_name'],
-            name=self.config['agent_name'],
-            instructions=self.config['system_prompt'],
-            temperature=self.config['agent_temperature'],
-            tools=self.file_search_tool.definitions,
-            tool_resources=self.file_search_tool.resources
-        )
+        agent_kwargs = {
+            "model": self.config['deployment_name'],
+            "name": self.config['agent_name'],
+            "instructions": self.config['system_prompt'],
+            "temperature": self.config.get('agent_temperature', 0.2),
+        }
+
+        if self.file_search_tool:
+            agent_kwargs["tools"] = self.file_search_tool.definitions
+            agent_kwargs["tool_resources"] = self.file_search_tool.resources
+
+        agent_definition = await self.client.agents.create_agent(**agent_kwargs)
         self.agent = AzureAIAgent(client=self.client, definition=agent_definition, kernel=self.kernel)
         self.agent.polling_options.run_polling_timeout = timedelta(minutes=30)
         return self.agent
     
     async def upload_files(self):
-        if not self.config['upload_file_paths']:
-            raise RuntimeError("Config doesn't contain upload file paths!")
+        if not self.config.get('upload_file_paths'):
+            return
         
         for file_path in self.config['upload_file_paths']:
             _file = await self.client.agents.upload_file_and_poll(
